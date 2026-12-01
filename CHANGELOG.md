@@ -1,4 +1,4 @@
-# dbt_facebook_ads v1.8.0
+# dbt_facebook_ads v1.8.0-a1
 
 [PR #77](https://github.com/fivetran/dbt_facebook_ads/pull/77) includes the following updates:
 
