@@ -62,7 +62,7 @@ Many of the above reports are now configurable for [visualization via Streamlit]
 To use this dbt package, you must have the following:
 
 - At least one Fivetran Facebook Ads connection syncing data into your destination.
-- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination.
+- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination, or a Fivetran **Managed Data Lake Service (MDLS)** destination with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires dbt v2).
 - You will need to configure your Facebook Ads connection to pull the `basic_ad` pre-built report and its child `basic_ad_actions` and `basic_ad_action_values` pre-built reports. These pre-built reports should be enabled in your connection by default. However, to confirm these reports are actively syncing you may perform the following steps:
     1. Navigate to the connection schema tab in Fivetran.
     2. Search for `basic_ad`, `basic_ad_actions`, and `basic_ad_action_values` and confirm they are all selected/enabled. If you would like country, region, or age and gender transformations, do the same for `demographics_country`, `demographics_country_actions`, `demographics_region`, `demographics_region_actions`, `demographics_age_and_gender`, and `demographics_age_and_gender_actions`.
@@ -82,7 +82,7 @@ Include the following facebook_ads package version in your `packages.yml` file:
 ```yml
 packages:
   - package: fivetran/facebook_ads
-    version: [">=1.7.0", "<1.8.0"] # we recommend using ranges to capture non-breaking changes automatically
+    version: [">=1.8.0", "<1.9.0"] # we recommend using ranges to capture non-breaking changes automatically
 ```
 
 > All required sources and staging models are now bundled into this transformation package. Do not include `fivetran/facebook_ads_source` in your `packages.yml` since this package has been deprecated.
